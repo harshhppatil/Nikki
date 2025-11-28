@@ -1,5 +1,21 @@
 <?php
-require_once 'config.php';
+require_once 'includes/config.php';
+
+// Check if user is logged in
+$is_logged_in = isset($_SESSION['user_id']);
+$user_name = $is_logged_in ? $_SESSION['user_name'] : '';
+$user_role = $is_logged_in ? $_SESSION['user_role'] : '';
+
+// Redirect logged-in users to their respective dashboards
+if ($is_logged_in) {
+    if ($user_role == 'Admin') {
+        header('Location: admin/dashboard.php');
+        exit();
+    } elseif ($user_role == 'Patient') {
+        header('Location: patient/dashboard.php');
+        exit();
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -7,7 +23,7 @@ require_once 'config.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediCare - Hospital Management System</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -81,6 +97,6 @@ require_once 'config.php';
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="assets/js/script.js"></script>
 </body>
 </html>

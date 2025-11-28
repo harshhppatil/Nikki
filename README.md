@@ -27,10 +27,10 @@ A comprehensive hospital management system for Hope Hospital built with PHP, MyS
    b. Import the database:
    - Open phpMyAdmin (http://localhost/phpmyadmin)
    - Create a new database named `medicare_db`
-   - Import the `database.sql` file
+   - Import the `utils/database.sql` file
 
    c. Configure database connection:
-   - The default settings in `config.php` are:
+   - The default settings in `includes/config.php` are:
      - Host: localhost
      - Username: root
      - Password: (empty)
@@ -51,18 +51,31 @@ A comprehensive hospital management system for Hope Hospital built with PHP, MyS
 
 ```
 Nikki/
-├── config.php              # Database configuration
-├── database.sql            # Database schema and sample data
-├── index.php              # Home page
-├── login.php              # Login page
-├── register.php           # Registration page
-├── logout.php             # Logout handler
-├── styles.css             # Main stylesheet
-├── script.js              # JavaScript functions
-├── patient/
-│   ├── dashboard.php      # Patient dashboard
-│   └── book_appointment.php # Appointment booking
-└── README.md              # This file
+├── assets/                 # Static assets
+│   ├── css/
+│   │   └── styles.css     # Main stylesheet
+│   └── js/
+│       └── script.js      # JavaScript functions
+├── includes/              # PHP includes
+│   └── config.php         # Database configuration
+├── admin/                 # Admin panel
+│   ├── dashboard.php      # Admin dashboard
+│   ├── manage_appointments.php
+│   ├── manage_doctors.php
+│   └── manage_patients.php
+├── patient/              # Patient portal
+│   ├── dashboard.php     # Patient dashboard
+│   └── book_appointment.php
+├── utils/                # Utility files
+│   ├── database.sql      # Database schema
+│   ├── fix_admin.php     # Admin password reset
+│   ├── setup_guide.html  # Setup instructions
+│   └── test_connection.php # DB test
+├── index.php            # Homepage
+├── login.php            # Login page
+├── register.php         # Registration page
+├── logout.php           # Logout handler
+└── README.md            # This file
 ```
 
 ## Database Schema

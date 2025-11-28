@@ -1,5 +1,5 @@
 <?php
-require_once '../config.php';
+require_once '../includes/config.php';
 
 // Check if user is logged in and is an admin
 if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'Admin') {
@@ -49,7 +49,7 @@ $appointments = mysqli_query($conn, $appointments_query);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Appointments - MediCare</title>
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -151,6 +151,6 @@ $appointments = mysqli_query($conn, $appointments_query);
         </div>
     </footer>
 
-    <script src="../script.js"></script>
+    <script src="../assets/js/script.js"></script>
 </body>
 </html>

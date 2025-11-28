@@ -42,8 +42,9 @@ CREATE TABLE IF NOT EXISTS appointments (
 );
 
 -- Insert default admin user (password: admin123)
+-- Note: Run fix_admin.php after importing to set the correct password hash
 INSERT INTO users (full_name, email, password, role) VALUES 
-('Admin User', 'admin@hospital.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Admin');
+('Admin User', 'admin@hospital.com', 'admin123_needs_hash', 'Admin');
 
 -- Insert sample doctors
 INSERT INTO doctors (name, specialization, email, phone) VALUES 
