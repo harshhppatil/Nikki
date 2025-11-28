@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Setup Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #667eea; }
+        h2 { color: #333; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+        .step {
+            background: #f9fafb;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .code {
+            background: #1f2937;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        .success { color: #10b981; font-weight: bold; }
+        .error { color: #ef4444; font-weight: bold; }
+        .warning { color: #f59e0b; font-weight: bold; }
+        button {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover { background: #5568d3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 MediCare Setup & Troubleshooting</h1>
+        
+        <h2>📋 Step-by-Step Setup</h2>
+        
+        <div class="step">
+            <h3>Step 1: Start XAMPP</h3>
+            <p>✓ Open XAMPP Control Panel</p>
+            <p>✓ Start <strong>Apache</strong> module</p>
+            <p>✓ Start <strong>MySQL</strong> module</p>
+        </div>
+
+        <div class="step">
+            <h3>Step 2: Create Database</h3>
+            <p>✓ Open browser and go to: <code>http://localhost/phpmyadmin</code></p>
+            <p>✓ Click "New" on the left sidebar</p>
+            <p>✓ Database name: <strong>medicare_db</strong></p>
+            <p>✓ Collation: <strong>utf8_general_ci</strong></p>
+            <p>✓ Click "Create"</p>
+        </div>
+
+        <div class="step">
+            <h3>Step 3: Import Database Tables</h3>
+            <p>✓ Select the <strong>medicare_db</strong> database</p>
+            <p>✓ Click on "Import" tab</p>
+            <p>✓ Click "Choose File" and select: <code>d:\xampp\htdocs\Nikki\database.sql</code></p>
+            <p>✓ Click "Go" at the bottom</p>
+            <p>✓ You should see: <span class="success">Import has been successfully finished</span></p>
+        </div>
+
+        <div class="step">
+            <h3>Step 4: Verify Database Setup</h3>
+            <p>Click the button below to test your database connection:</p>
+            <button onclick="window.location.href='test_connection.php'">Test Database Connection</button>
+        </div>
+
+        <div class="step">
+            <h3>Step 5: Access the Application</h3>
+            <p>✓ Homepage: <a href="index.php" target="_blank">http://localhost:5000</a></p>
+            <p>✓ Login: <a href="login.php" target="_blank">http://localhost:5000/login.php</a></p>
+            <p>✓ Register: <a href="register.php" target="_blank">http://localhost:5000/register.php</a></p>
+        </div>
+
+        <h2>🔐 Default Login Credentials</h2>
+        
+        <div class="step">
+            <h3>Admin Account</h3>
+            <div class="code">
+Email: admin@hospital.com
+Password: admin123
+Role: Admin
+            </div>
+        </div>
+
+        <h2>⚠️ Common Issues & Solutions</h2>
+
+        <div class="step">
+            <h3>Issue: "Connection failed" error</h3>
+            <p><strong>Solution:</strong></p>
+            <ul>
+                <li>Make sure MySQL is running in XAMPP</li>
+                <li>Check if database name is exactly: <code>medicare_db</code></li>
+                <li>Verify MySQL username is <code>root</code> with no password</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Issue: "Table doesn't exist" error</h3>
+            <p><strong>Solution:</strong></p>
+            <ul>
+                <li>Import the database.sql file properly</li>
+                <li>Check if tables exist in phpMyAdmin</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Issue: "Invalid email or password"</h3>
+            <p><strong>Solution:</strong></p>
+            <ul>
+                <li>Make sure you imported the database.sql (it creates the admin user)</li>
+                <li>Type credentials exactly as shown (case-sensitive)</li>
+                <li>Select correct role from dropdown</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Issue: Page not found (404)</h3>
+            <p><strong>Solution:</strong></p>
+            <ul>
+                <li>Access via: <code>http://localhost:5000</code> (not just localhost)</li>
+                <li>Or try: <code>http://127.0.0.1:5000</code></li>
+                <li>Make sure files are in: <code>d:\xampp\htdocs\Nikki\</code></li>
+            </ul>
+        </div>
+
+        <h2>🔍 Quick Actions</h2>
+        <button onclick="window.location.href='test_connection.php'">Test Connection</button>
+        <button onclick="window.location.href='index.php'">Go to Homepage</button>
+        <button onclick="window.location.href='login.php'">Go to Login</button>
+        <button onclick="window.open('http://localhost/phpmyadmin', '_blank')">Open phpMyAdmin</button>
+
+    </div>
+</body>
+</html>
